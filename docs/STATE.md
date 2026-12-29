@@ -17,8 +17,10 @@ Scope decided. No code yet.
 
 - Admin UI decided: React embedded in the Go binary (`docs/decisions/0004-admin-ui.md`). Budget: monthly USD per client.
 
+- Spec for feature 1 written and reviewed by the reviewer agent: `specs/001-core-gateway/spec.md` (approved when its PR is merged).
+
 ## Next step (single, concrete)
-Write `specs/001-core-gateway/spec.md` with REQ-IDs. The owner approves it before planning.
+After the spec PR is merged: the architect agent writes `specs/001-core-gateway/plan.md` and `tasks.md` (small tasks, each linked to REQ-IDs). The owner approves the plan before any code.
 
 ## Blockers / open questions
 - CI test step fails on purpose until the Go project exists (replace it in feature 001).
