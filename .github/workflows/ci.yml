@@ -1,0 +1,17 @@
+name: CI
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      # TODO: add language setup + install + lint + unit tests once the stack is chosen.
+      - name: Tests
+        run: |
+          echo "No tests configured yet. Replace this step before the first feature merges."
+          exit 1

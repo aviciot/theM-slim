@@ -1,0 +1,27 @@
+# Automated PR review by Claude. Requires repository secret ANTHROPIC_API_KEY.
+# NOTE: workflow changes must be merged to main before they run on PRs.
+# TODO: pin the action to a commit SHA once you have vetted a version.
+name: Claude PR review
+on:
+  pull_request:
+    types: [opened, synchronize, ready_for_review]
+jobs:
+  review:
+    if: github.event.pull_request.draft == false
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pull-requests: write
+      issues: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+      - uses: anthropics/claude-code-action@v1
+        with:
+          anthropic_api_key: ${{ secrets.ANTHROPIC_API_KEY }}
+          prompt: |
+            Review this pull request against CLAUDE.md and docs/PRODUCT.md.
+            Check spec/REQ-ID conformance, tests, security, scope creep, and docs.
+            Be concise and concrete.
