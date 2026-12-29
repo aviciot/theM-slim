@@ -59,6 +59,8 @@ Plus: CI green on `main`, every REQ-ID has at least one test, `docs/` matches th
 - **Monitoring (basic):** health endpoint (with build SHA), metrics endpoint, structured JSON logs, and an external uptime check that alerts when the server does not answer. Part of feature 1.
 - **SSO:** generic OIDC, no provider-specific code. The company's real provider is UNKNOWN; it is connected by configuration when feature 5 is done.
 
+- **Admin UI:** React, built into the Go binary, one container (`docs/decisions/0004-admin-ui.md`).
+- **Budgets (default, can be extended later):** monthly USD budget per client. A client that reaches it is blocked until the next month. Daily or token limits are not in v1.
+
 ## Open questions
-1. [DECIDE] Admin UI technology: keep it small. Choose before feature 1 is planned. (Proposal: React built into the Go binary, one container.)
-2. [DECIDE] Budgets: monthly USD only (proposal), or tokens / daily limits too?
+- None. Next: spec for feature 1.
