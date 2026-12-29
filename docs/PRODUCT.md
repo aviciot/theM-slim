@@ -24,7 +24,7 @@ Built as separate features, **one at a time, in this order**. Each feature gets 
 | 2 | **Policies and cost** | Per client, with an org default: allowed models, max tokens, monthly USD budget, requests-per-minute. Admin-editable price table. Rejected calls are still logged |
 | 3 | **Request log and usage** | One row per call (client, model, status, tokens, cost, latency, error); usage by client / model / day; spend vs budget |
 | 4 | **PII protection** | Scan prompts for personal data (cards, emails, phones, IDs). Per-policy mode: off / flag / mask / block |
-| 5 | **SSO** | Sign-in with the company's identity provider (OIDC), with group → role mapping (admin / viewer). The local admin stays as a backup login |
+| 5 | **SSO** | Sign-in with any standard OIDC identity provider (Microsoft Entra, Okta, Google, Keycloak…), with group → role mapping (admin / viewer). The local admin stays as a backup login. Tested end to end against a test Keycloak that plays "the company" (`docs/decisions/0003-sso-oidc-test-idp.md`) |
 | 6 | **End-customer usage** | An app can pass its own end-user ID; usage and limits per end-user |
 | 7 | **Request/response capture** | **Off by default.** Admin can turn it on per client, with a retention period, and stored text is masked by the PII feature first |
 | 8 | **MCP tool gateway** | Tool calls go through theM-slim: register MCP servers, health checks, per-client allow-list of tools, audit log of every tool call, limits. The largest feature, so it comes last |
@@ -55,8 +55,10 @@ On a clean machine, one command passes:
 covering every feature above end to end, with the mock provider and a fake MCP server.
 Plus: CI green on `main`, every REQ-ID has at least one test, `docs/` matches the code, and the running version is visible (build SHA on the health endpoint).
 
+## Operations (decided 2026-12-29)
+- **Monitoring (basic):** health endpoint (with build SHA), metrics endpoint, structured JSON logs, and an external uptime check that alerts when the server does not answer. Part of feature 1.
+- **SSO:** generic OIDC, no provider-specific code. The company's real provider is UNKNOWN; it is connected by configuration when feature 5 is done.
+
 ## Open questions
-1. [DECIDE] Monitoring: how will we know the server is down or failing? (Proposal: health endpoint + metrics endpoint + structured logs, plus an external uptime check.)
-2. [DECIDE] Which identity provider does the company use for SSO (Microsoft Entra, Okta, Google)?
-3. [DECIDE] Admin UI technology: keep it small. Choose before feature 1 is planned.
-4. [DECIDE] Budgets: monthly USD only (proposal), or tokens too?
+1. [DECIDE] Admin UI technology: keep it small. Choose before feature 1 is planned. (Proposal: React built into the Go binary, one container.)
+2. [DECIDE] Budgets: monthly USD only (proposal), or tokens / daily limits too?
