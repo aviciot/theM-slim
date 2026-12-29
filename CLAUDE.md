@@ -2,6 +2,8 @@
 
 This is a NEW project, rebuilt from scratch in "slim" scope. The old repo (`../theM-legacy`) is READ-ONLY reference material.
 
+Full process: `docs/PROCESS.md` (Hebrew overview for the owner: `docs/HOW_WE_WORK_HE.md`).
+
 ## Start of every session
 1. Read `docs/STATE.md` (where we are, next step) and `docs/PRODUCT.md` (scope and non-goals).
 2. Run `git status` and `git log --oneline -10`.
