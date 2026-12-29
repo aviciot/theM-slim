@@ -15,9 +15,10 @@ Scope decided. No code yet.
 ## In progress
 - Nothing in progress.
 
+- Admin UI decided: React embedded in the Go binary (`docs/decisions/0004-admin-ui.md`). Budget: monthly USD per client.
+
 ## Next step (single, concrete)
-1. Answer the 2 remaining open questions in `docs/PRODUCT.md` (admin UI technology, budget model).
-2. Then write `specs/001-core-gateway/spec.md` with REQ-IDs. The owner approves it before planning.
+Write `specs/001-core-gateway/spec.md` with REQ-IDs. The owner approves it before planning.
 
 ## Blockers / open questions
 - CI test step fails on purpose until the Go project exists (replace it in feature 001).
