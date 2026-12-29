@@ -13,6 +13,16 @@ The admin UI needs a dashboard with charts, forms (clients, policies, providers)
 - CI runs the production build, type check, lint and UI tests on every PR.
 - Chart and UI libraries are chosen in the first feature that needs them, and are kept small.
 
+## Design: keep the legacy Slim look, improve it (owner decision, 2026-12-29)
+- The UI keeps the **screens, structure and look** of the legacy Slim edition, which the owner considers good overall. Legacy screens in `../theM-legacy/frontend/src/app/`:
+  - `control-tower/` (tiles, trend chart, top lists, recent issues)
+  - `admin/gateway/` (clients, policies, requests, connect panel)
+  - provider setup
+  - login
+- Legacy components are React + Tailwind and **may be ported** selectively, following the CLAUDE.md legacy rule: each one is justified, simplified, tested, and listed in the feature's plan with what was copied and what changed. Next.js-specific code (routing, `next/*` imports, the BFF/proxy layer, the hand-maintained `apiTypes.ts`) is not ported; it is rewritten for Vite and the generated API types.
+- When a screen is built, the design is improved with the **frontend-design skill**. Known weak spots to fix: the gateway pages' old dark, hard-coded styling, and their "closed-agent clients" wording (`docs/plans/slim-ui-design.md` §9 in legacy).
+- Pages are added only when their feature needs them (feature 1: login, providers, models, clients, connect).
+
 ## Alternatives considered
 - Go server-rendered pages with htmx: smallest option, but weaker for an interactive dashboard.
 - Separate Next.js container: rejected. Extra container and proxy layer, the legacy pain points.
