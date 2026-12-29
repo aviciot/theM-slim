@@ -10,12 +10,13 @@ Scope decided. No code yet.
 - Legacy repo read; findings in `docs/LEGACY_REFERENCE.md`.
 - Scope and v1 feature order decided: `docs/PRODUCT.md`.
 - Stack decided: Go + PostgreSQL, one service, one Docker server (`docs/decisions/0002-stack.md`).
+- Monitoring decided (basic); SSO = generic OIDC, tested with a dev-only Keycloak (`docs/decisions/0003-sso-oidc-test-idp.md`).
 
 ## In progress
-- PR with PRODUCT.md, LEGACY_REFERENCE.md, ADR-0002 and this file (waiting for owner review).
+- Nothing in progress.
 
 ## Next step (single, concrete)
-1. Answer the open questions in `docs/PRODUCT.md` (monitoring, SSO provider, admin UI technology, budget model).
+1. Answer the 2 remaining open questions in `docs/PRODUCT.md` (admin UI technology, budget model).
 2. Then write `specs/001-core-gateway/spec.md` with REQ-IDs. The owner approves it before planning.
 
 ## Blockers / open questions
