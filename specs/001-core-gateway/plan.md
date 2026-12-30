@@ -305,7 +305,7 @@ Naming: every test name contains the REQ-ID — Go `TestREQ025c_BlocksLinkLocalM
 | `e2e` v5 | `sdk_check.py` with the fake Anthropic container | T036 |
 | `e2e` v6 | Playwright under the real CSP; log scan for secrets; upload logs on failure | T037 |
 
-The e2e job never references a job or script before the task that creates it. `permissions: contents: read`; `concurrency` cancels superseded runs; actions pinned by commit SHA (UNKNOWN — resolved in T002). `.gitignore` gains `internal/web/dist/*`, `!internal/web/dist/.gitkeep`, `web/node_modules/`, `bin/`, `coverage/`, `playwright-report/`, `test-results/`.
+The e2e job never references a job or script before the task that creates it. `permissions: contents: read`; `concurrency` cancels superseded runs; actions pinned by commit SHA (resolved in T002: checkout v7.0.1, setup-go v7.1.0; gitleaks, shellcheck and govulncheck pinned by exact version, the first two with SHA-256 checks). `.gitignore` gains `internal/web/dist/*`, `!internal/web/dist/.gitkeep`, `web/node_modules/`, `bin/`, `coverage/`, `playwright-report/`, `test-results/`.
 
 **Build SHA:** `install.sh` builds the image locally from the checked-out repo with `BUILD_SHA=$(git rev-parse HEAD)`, also set as the OCI label `org.opencontainers.image.revision`. `smoke.sh` step 1 compares `/version` to `EXPECTED_SHA` (default `git rev-parse HEAD`; in CI the checkout HEAD equals `github.sha`).
 
