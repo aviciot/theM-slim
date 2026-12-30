@@ -1,0 +1,63 @@
+# Requirements of specs/001-core-gateway/spec.md that have no test yet.
+# This list only shrinks: a task removes the REQ-IDs it covers (done rule in
+# tasks.md). scripts/req-coverage.sh fails on a REQ that is uncovered and not
+# listed here, and on an entry that is now covered or not in the spec.
+# T038 requires this file to contain no IDs. One ID per line.
+REQ-001
+REQ-002
+REQ-003
+REQ-004
+REQ-005
+REQ-006
+REQ-007
+REQ-008
+REQ-009
+REQ-010
+REQ-011
+REQ-012
+REQ-016
+REQ-020
+REQ-021
+REQ-021a
+REQ-021b
+REQ-021c
+REQ-021d
+REQ-021e
+REQ-022
+REQ-024
+REQ-025
+REQ-025a
+REQ-025b
+REQ-025c
+REQ-025d
+REQ-025e
+REQ-026
+REQ-027
+REQ-028
+REQ-030
+REQ-031
+REQ-032
+REQ-033
+REQ-034
+REQ-040
+REQ-041
+REQ-042
+REQ-043
+REQ-044
+REQ-045
+REQ-046
+REQ-047
+REQ-050
+REQ-051
+REQ-052
+REQ-053
+REQ-054
+REQ-055
+REQ-060
+REQ-061
+REQ-062
+REQ-063
+REQ-064
+REQ-065
+REQ-066
+REQ-071

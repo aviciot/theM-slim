@@ -35,7 +35,7 @@ When T002 is merged, add its CI jobs as **required status checks** in the `main`
 
 ## Blockers / open questions
 - ~~Docker Desktop WSL integration~~ — **done 2026-12-30.** `docker` works inside Debian; verified end to end: `make db-up` pulled `postgres:18.7-alpine`, came up healthy, reported **PostgreSQL 18.7**, `gen_random_uuid()` works (plan §4 needs it as a core function), and `make db-down` cleaned up. T003 and T005 are unblocked.
-- Dependabot is not enabled yet (plan §0). Enable it during T002.
+- Dependabot config added in T002 (not live until merged). It will log errors for `/web` and `/deploy` until T010 and T005 create them. It does not track the curl-installed gitleaks/shellcheck pins, `GOVULNCHECK_VERSION` or the CI `postgres:` image: bump those by hand.
 - `Claude PR review` workflow fails until an `ANTHROPIC_API_KEY` repository secret exists. Owner decides whether to add it.
 - **`plan.md` still needs amending** for three UNKNOWNs that T001 resolved (ADR-0008 records them, the plan does not yet): #2 Postgres major → **18.7**; #8 HKDF → **stdlib `crypto/hkdf`** in Go 1.27, so no `x/crypto` for T007; #9 dev shell → **WSL2 Debian**.
 - WSL appends the whole Windows PATH (~100 entries) into Linux shells, so a bare `python3`/`node`/`git` can resolve to a Windows binary — a divergence CI would not reproduce. `appendWindowsPath = false` in `/etc/wsl.conf` would fix it; not applied (it would stop running Windows tools by bare name from WSL).
