@@ -19,8 +19,10 @@ Scope decided. No code yet.
 
 - Spec for feature 1 written and reviewed by the reviewer agent: `specs/001-core-gateway/spec.md` (approved when its PR is merged).
 
+- Plan for feature 1 written by the architect agent and reviewed by the reviewer agent (12 findings applied): `specs/001-core-gateway/plan.md`, `tasks.md` (38 tasks, waves A–K), ADRs 0005–0007 (proposed). Approved when its PR is merged.
+
 ## Next step (single, concrete)
-After the spec PR is merged: the architect agent writes `specs/001-core-gateway/plan.md` and `tasks.md` (small tasks, each linked to REQ-IDs). The owner approves the plan before any code.
+After the plan PR is merged: owner answers the OWNER DECISIONS at the end of `plan.md` and does the "§0 before implementation" checklist (branch protection, Dependabot). Then start T001 with the implementer agent.
 
 ## Blockers / open questions
 - CI test step fails on purpose until the Go project exists (replace it in feature 001).
