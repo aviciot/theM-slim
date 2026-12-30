@@ -3,7 +3,7 @@
 Human-facing Hebrew version: docs/HOW_WE_WORK_HE.md. Keep both consistent.
 
 ## Resumability
-State lives in the repo: docs/STATE.md and specs/*/tasks.md. Session start: /them-resume (a new session; not the built-in /resume, which reopens an old conversation). Session end: /them-save (updates state, commits on a branch, pushes, opens or updates a PR; never merges). A task is checked only when its tests pass.
+State lives in the repo: docs/STATE.md and specs/*/tasks.md. Session start: /them-resume (a new session; not the built-in /resume, which reopens an old conversation). Session end: /them-save (updates state, commits on a branch, pushes, opens or updates a PR; does not merge). Merging is a separate step: Claude checks the PR, sends the owner a short plain-words brief, and merges only after the owner's explicit yes (see CLAUDE.md, "Merging a PR"). A task is checked only when its tests pass.
 
 ## Scope control
 docs/PRODUCT.md defines scope and non-goals. No feature, service, or dependency outside an approved spec. One feature at a time.

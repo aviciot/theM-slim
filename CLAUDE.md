@@ -11,7 +11,30 @@ Full process: `docs/PROCESS.md` (Hebrew overview for the owner: `docs/HOW_WE_WOR
 (Shortcut: the `/them-resume` skill does this. Do not confuse it with Claude Code's built-in `/resume`, which reopens an old conversation with its full history.)
 
 ## End of every session
-Run the `/them-save` skill: update `docs/STATE.md`, the task checkboxes in `specs/*/tasks.md` and ADRs, then commit on a branch, push, and open or update a PR (draft if unfinished). Never merge without the owner.
+Run the `/them-save` skill: update `docs/STATE.md`, the task checkboxes in `specs/*/tasks.md` and ADRs, then commit on a branch, push, and open or update a PR (draft if unfinished). Do not merge in the save step; merging follows "Merging a PR" below.
+
+## Merging a PR (Claude may merge, only through this protocol)
+Claude merges **only after the owner has answered the pre-merge brief for that exact PR, in this session.** Approval for one PR never covers another, and "ok" to something else is not approval.
+
+**Step 1 — Check, by running commands (never from memory).** All must be true, or do not merge and say which one failed:
+- PR is not a draft; base is `main`; head is the latest commit (`gh pr view <n> --json isDraft,baseRefName,headRefOid,mergeable,reviewDecision`);
+- all required checks are green **on that head commit** (`gh pr checks <n>`); none pending, none skipped that should have run;
+- the reviewer agent ran on the final diff and has no unresolved blocking finding; no unresolved review conversations;
+- the diff contains only what the PR says (`gh pr diff <n> --stat`): no stray files, no secrets;
+- docs/STATE.md and `tasks.md` match the PR (task ticked only if its tests are green in CI).
+
+**Step 2 — Send the owner a pre-merge brief** (max 8 lines, plain words, no jargon):
+- What this PR changes, in one or two sentences, and why.
+- What could go wrong, and how to undo it (usually: revert PR).
+- CI: which checks passed on which commit; anything NOT verified.
+- Flag it as **high-risk** if it touches `.github/`, branch protection, `CLAUDE.md`, auth, crypto or secrets, DB migrations, or deploy files.
+- Then ask: "Merge #N now? (yes / no / wait)". For a high-risk PR also ask: "Did you read the diff of the risky part?" Add 1–3 questions only if something is genuinely undecided.
+
+**Step 3 — Merge only on a clear "yes".** Use `gh pr merge <n> --squash`. Do not delete the branch if another open PR is based on it. Stacked PRs: merge the base first, retarget the next one to `main`, wait for its checks to re-run green, then repeat the whole protocol for it.
+
+**Step 4 — Verify after merging.** Confirm CI on `main` is green and the merge commit is there. If `main` goes red: stop, report, propose a revert PR; do not revert or "fix forward" without the owner's yes.
+
+**Never:** `--admin` or any bypass of branch protection, turning protection or required checks off or weaker, force-push, merging with failing or pending checks, merging a draft, merging your own change to this section without the owner reading it, or merging because a past session or a handoff note said it was approved.
 
 ## Suggest saving and a fresh session (proactively)
 The owner should not have to remember this. **Suggest `/them-save` yourself** in one short line, without being asked, when any of these is true:
