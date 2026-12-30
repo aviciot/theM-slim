@@ -1,6 +1,6 @@
 # Plan 001 — Core gateway
 
-- Status: **proposed** (owner approves before any code, PROCESS.md step 2)
+- Status: **approved** (PR #7 merged 2026-12-30)
 - Spec: `specs/001-core-gateway/spec.md` (REQ-001 … REQ-071)
 - ADRs used: 0002 (Go + Postgres, one service), 0004 (React UI embedded)
 - ADRs proposed with this plan: **0005** libraries and codegen (`docs/decisions/0005-libraries-and-codegen.md`), **0006** gateway security design (`0006-gateway-security-design.md`), **0007** legacy UI ports (`0007-legacy-ui-ports.md`)

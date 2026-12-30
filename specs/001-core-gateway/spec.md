@@ -1,6 +1,6 @@
 # Spec 001 — Core gateway
 
-- Status: **draft** (approved when the PR that adds it is merged)
+- Status: **approved** (PR #5 merged 2026-12-29)
 - Feature 1 of 8 in `docs/PRODUCT.md`
 - Decisions it relies on: ADR-0002 (Go + Postgres, one service), ADR-0004 (React UI embedded in Go)
 - Reviewed by the reviewer agent (2026-12-29, NEEDS_CHANGES). All 12 findings are applied in this version.
