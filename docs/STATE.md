@@ -14,7 +14,7 @@ and green locally**, on branch `feat/t001-go-skeleton` with an open PR. Next tas
 - Decisions: ADR-0001 restart, 0002 stack (Go + Postgres), 0003 SSO (generic OIDC, dev-only Keycloak), 0004 admin UI (React in Go, legacy Slim look), **0008 dev toolchain (WSL2 Debian, pinned Go 1.27.5 / golangci-lint v2.16.0 / postgres 18.7)**.
 - Feature 1 spec approved: `specs/001-core-gateway/spec.md` (REQ-001..REQ-071).
 - Feature 1 plan approved: `specs/001-core-gateway/plan.md`, `tasks.md` (38 tasks). ADRs 0005–0007 (proposed).
-- **Dev environment built and verified (2026-12-30):** WSL2 Debian 12 with Go 1.27.5, golangci-lint v2.16.0, make, gcc, shellcheck 0.11.0. Reproducible via `scripts/dev-setup.sh`; documented in `docs/DEV_SETUP.md`.
+- **Dev environment built and verified (2026-12-30):** WSL2 Debian 12 with Go 1.27.5, golangci-lint v2.16.0, make, gcc, shellcheck 0.11.0, and Docker (Desktop WSL integration enabled; `make db-up`/`db-down` verified against PostgreSQL 18.7). Reproducible via `scripts/dev-setup.sh`; documented in `docs/DEV_SETUP.md`.
 - **T001 done (1/38):** `go.mod` (zero dependencies), `cmd/themslim` dispatch, `internal/config` (all 18 plan §5 vars, fails closed on `MASTER_KEY`), `internal/version` (ldflags), `Makefile`, `.golangci.yml`, `.editorconfig`, `.gitattributes`, `.gitignore`. Reviewed by the reviewer agent: no blocking findings; all 5 should-fix items fixed.
 
 ## In progress
@@ -34,7 +34,7 @@ When T002 is merged, add its CI jobs as **required status checks** in the `main`
 - Verified locally before commit: `go test -race -count=1 ./...` all pass, `make lint` 0 issues, `shellcheck` clean, `make build` injects the real build SHA.
 
 ## Blockers / open questions
-- **Docker Desktop WSL integration is NOT enabled for Debian** — `docker` is unavailable inside WSL. Owner action (GUI toggle: Settings → Resources → WSL integration → Debian). Blocks T003 (`make db-up`) and T005; does not block T002.
+- ~~Docker Desktop WSL integration~~ — **done 2026-12-30.** `docker` works inside Debian; verified end to end: `make db-up` pulled `postgres:18.7-alpine`, came up healthy, reported **PostgreSQL 18.7**, `gen_random_uuid()` works (plan §4 needs it as a core function), and `make db-down` cleaned up. T003 and T005 are unblocked.
 - Dependabot is not enabled yet (plan §0). Enable it during T002.
 - `Claude PR review` workflow fails until an `ANTHROPIC_API_KEY` repository secret exists. Owner decides whether to add it.
 - **`plan.md` still needs amending** for three UNKNOWNs that T001 resolved (ADR-0008 records them, the plan does not yet): #2 Postgres major → **18.7**; #8 HKDF → **stdlib `crypto/hkdf`** in Go 1.27, so no `x/crypto` for T007; #9 dev shell → **WSL2 Debian**.
