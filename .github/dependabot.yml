@@ -1,0 +1,21 @@
+# Dependency updates (REQ-070, task T002). npm (web/, created by T010) and
+# docker (deploy/, created by T005) point at directories that do not exist
+# yet; Dependabot reports them as errors until those tasks land.
+version: 2
+updates:
+  - package-ecosystem: gomod
+    directory: /
+    schedule:
+      interval: weekly
+  - package-ecosystem: npm
+    directory: /web
+    schedule:
+      interval: weekly
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+  - package-ecosystem: docker
+    directory: /deploy
+    schedule:
+      interval: weekly

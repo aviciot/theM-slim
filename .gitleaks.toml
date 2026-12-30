@@ -1,0 +1,12 @@
+# gitleaks configuration (REQ-070, task T002).
+# The default ruleset stays on; the only exception is test fixtures, which may
+# contain fake keys on purpose. Do not add other paths or allow-listed secrets
+# here without an ADR.
+title = "theM-slim gitleaks config"
+
+[extend]
+useDefault = true
+
+[allowlist]
+description = "Test fixtures only"
+paths = ['''(^|/)testdata/''']
