@@ -1,6 +1,6 @@
 # Plan 001 — Core gateway
 
-- Status: **proposed** (owner approves before any code, PROCESS.md step 2)
+- Status: **approved** (PR #7 merged 2026-12-30)
 - Spec: `specs/001-core-gateway/spec.md` (REQ-001 … REQ-071)
 - ADRs used: 0002 (Go + Postgres, one service), 0004 (React UI embedded)
 - ADRs proposed with this plan: **0005** libraries and codegen (`docs/decisions/0005-libraries-and-codegen.md`), **0006** gateway security design (`0006-gateway-security-design.md`), **0007** legacy UI ports (`0007-legacy-ui-ports.md`)
@@ -422,6 +422,8 @@ ADR-0007 is the CLAUDE.md record of exactly the PORT rows above. Each implementi
 | 18 | Acceptance 2 "clean VM" cannot run in CI | the CI runner approximates it; the owner runs once on a clean VM before merge |
 
 ### (b) OWNER DECISIONS
+
+> **Decided 2026-12-30:** the owner accepted all recommended defaults below (approved with the merge of PR #7). Decision 6 means REQ-020's "Azure OpenAI-compatible endpoints" covers only Azure endpoints that accept Bearer auth.
 
 | # | Question | Options | Recommended default | Reason |
 |---|---|---|---|---|
