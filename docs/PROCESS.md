@@ -3,7 +3,7 @@
 Human-facing Hebrew version: docs/HOW_WE_WORK_HE.md. Keep both consistent.
 
 ## Resumability
-State lives in the repo: docs/STATE.md and specs/*/tasks.md. Session start: /resume. Session end: /checkpoint. A task is checked only when its tests pass.
+State lives in the repo: docs/STATE.md and specs/*/tasks.md. Session start: /them-resume (a new session; not the built-in /resume, which reopens an old conversation). Session end: /checkpoint. A task is checked only when its tests pass.
 
 ## Scope control
 docs/PRODUCT.md defines scope and non-goals. No feature, service, or dependency outside an approved spec. One feature at a time.

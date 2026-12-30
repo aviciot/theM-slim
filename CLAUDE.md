@@ -8,7 +8,7 @@ Full process: `docs/PROCESS.md` (Hebrew overview for the owner: `docs/HOW_WE_WOR
 1. Read `docs/STATE.md` (where we are, next step) and `docs/PRODUCT.md` (scope and non-goals).
 2. Run `git status` and `git log --oneline -10`.
 3. Report in 5 lines: what was done, what is in progress, the next step. Then wait for approval before changing code.
-(Shortcut: the `/resume` skill does this.)
+(Shortcut: the `/them-resume` skill does this. Do not confuse it with Claude Code's built-in `/resume`, which reopens an old conversation with its full history.)
 
 ## End of every session
 Run the `/checkpoint` skill: update `docs/STATE.md` and the task checkboxes in `specs/*/tasks.md`, then propose a commit.

@@ -1,5 +1,5 @@
 ---
-name: resume
+name: them-resume
 description: Resume work at the start of a session. Reads STATE.md, open tasks, and recent git history, then reports where we stopped and the proposed next step. Use when starting or returning to the project.
 ---
 1. Read docs/STATE.md, docs/PRODUCT.md, and any specs/*/tasks.md with unchecked tasks.
