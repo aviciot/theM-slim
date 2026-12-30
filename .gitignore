@@ -1,11 +1,31 @@
+# --- secrets (REQ-070: .env and secret files are never committed) -----------
 .env
 .env.*
 !.env.example
 secrets*
 *.pem
 *.key
+
+# --- local tooling ----------------------------------------------------------
 .claude/worktrees/
 .claude/settings.local.json
-node_modules/
-__pycache__/
 .DS_Store
+
+# --- Go build output (plan §10) ---------------------------------------------
+bin/
+coverage/
+*.out
+*.test
+
+# --- UI build output: the embed target is generated, the marker is kept -----
+internal/web/dist/*
+!internal/web/dist/.gitkeep
+
+# --- Node / UI (plan §10) ---------------------------------------------------
+node_modules/
+web/node_modules/
+playwright-report/
+test-results/
+
+# --- Python (dev-only E2E tooling) ------------------------------------------
+__pycache__/

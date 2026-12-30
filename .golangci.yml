@@ -1,0 +1,47 @@
+# golangci-lint configuration — v2 schema (golangci-lint v2.16.0).
+# The v1 schema will not load in a v2 binary, so the `version` key is required.
+version: "2"
+
+run:
+  timeout: 5m
+  tests: true
+
+linters:
+  default: standard
+  enable:
+    - bodyclose      # unclosed response bodies leak connections to upstreams
+    - errorlint      # correct error wrapping and comparison
+    - gosec          # security-focused checks (this is a security gateway)
+    - misspell
+    - nilerr
+    - noctx          # every outbound request must carry a context
+    - revive
+    - unconvert
+    - unparam
+    - usestdlibvars
+    - wastedassign
+  settings:
+    gosec:
+      excludes:
+        # G104 duplicates errcheck, which is already on by default.
+        - G104
+    revive:
+      rules:
+        - name: exported
+          arguments:
+            - disableStutteringCheck
+  exclusions:
+    generated: lax
+    presets:
+      - comments
+      - std-error-handling
+    rules:
+      # Test files may use weak randomness and unhandled errors in fixtures.
+      - path: _test\.go
+        linters:
+          - gosec
+          - unparam
+
+formatters:
+  enable:
+    - gofmt

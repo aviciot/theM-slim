@@ -1,0 +1,27 @@
+# The repo is developed on Windows (WSL2) but built and run on Linux, and the
+# user's core.autocrlf is true. Without these rules Git would check out shell
+# scripts with CRLF, and a CRLF script fails on Linux with
+#   bad interpreter: /usr/bin/env bash^M
+# Normalise in the repo, and force LF in the working tree for everything the
+# Linux toolchain or a container executes or parses. (ADR-0008)
+
+* text=auto eol=lf
+
+*.sh        text eol=lf
+*.go        text eol=lf
+Makefile    text eol=lf
+*.yml       text eol=lf
+*.yaml      text eol=lf
+*.sql       text eol=lf
+*.json      text eol=lf
+Dockerfile* text eol=lf
+.gitignore  text eol=lf
+.editorconfig text eol=lf
+
+# Binary: never touch.
+*.png binary
+*.jpg binary
+*.gif binary
+*.ico binary
+*.woff binary
+*.woff2 binary
