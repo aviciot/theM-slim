@@ -3,8 +3,9 @@
 _Last updated: 2026-12-30 by claude_
 
 ## Where we are
-Feature 1 (core gateway) is specified and planned. **T001 (Go skeleton) is implemented, reviewed
-and green locally**, on branch `feat/t001-go-skeleton` with an open PR. Next task is T002 (real CI).
+Feature 1 (core gateway) is specified and planned. **T001 (Go skeleton) is merged. T002 (real CI) is
+implemented, reviewed and green on CI**, on branch `feat/t002-real-ci`, PR #14 awaiting the owner's merge.
+Next task is T003 (`internal/db`).
 
 ## Done
 - Repo on GitHub: https://github.com/aviciot/theM-slim (**public** since 2026-12-30, owner decision; can be made private later).
@@ -15,23 +16,18 @@ and green locally**, on branch `feat/t001-go-skeleton` with an open PR. Next tas
 - Feature 1 spec approved: `specs/001-core-gateway/spec.md` (REQ-001..REQ-071).
 - Feature 1 plan approved: `specs/001-core-gateway/plan.md`, `tasks.md` (38 tasks). ADRs 0005–0007 (proposed).
 - **Dev environment built and verified (2026-12-30):** WSL2 Debian 12 with Go 1.27.5, golangci-lint v2.16.0, make, gcc, shellcheck 0.11.0, and Docker (Desktop WSL integration enabled; `make db-up`/`db-down` verified against PostgreSQL 18.7). Reproducible via `scripts/dev-setup.sh`; documented in `docs/DEV_SETUP.md`.
+- **T002 done (2/38) once PR #14 merges:** real CI (see PR #14).
 - **T001 done (1/38):** `go.mod` (zero dependencies), `cmd/themslim` dispatch, `internal/config` (all 18 plan §5 vars, fails closed on `MASTER_KEY`), `internal/version` (ldflags), `Makefile`, `.golangci.yml`, `.editorconfig`, `.gitattributes`, `.gitignore`. Reviewed by the reviewer agent: no blocking findings; all 5 should-fix items fixed.
 
 ## In progress
-- **PR for T001** is open and awaiting the owner's merge (see "Open branch / PR" below).
+- **PR #14 (T002)** is open and awaiting the owner's merge (see "Open branch / PR").
 
 ## Next step (single, concrete)
-Merge the T001 PR, then start **T002** (real CI) with the implementer agent, on its own branch.
-T002 must:
-- use **`postgres:18.7-alpine`** for the CI service container — the exact tag pinned in the `Makefile` (ADR-0008), so local and CI cannot drift;
-- seed `specs/001-core-gateway/req-uncovered.txt` with all REQ-IDs **minus** REQ-013, REQ-014, REQ-015, REQ-023, REQ-070 (already covered by T001), or the coverage gate fails;
-- confirm T001's four named tests pass on CI's first green run (see the caveat in `tasks.md`);
-- add `shellcheck` to the `secret-scan` job (plan §10); it is not installed in WSL.
-When T002 is merged, add its CI jobs as **required status checks** in the `main` branch protection.
+Merge PR #14, add its four jobs (`go`, `go-integration`, `secret-scan`, `req-coverage`) as **required status checks** on `main` (owner action), then start **T003** (`internal/db`: pgx pool, goose migrations, testdb helper) with the implementer agent, on its own branch. `req-uncovered.txt` must shrink as tests for new REQs land (the gate fails on stale entries).
 
 ## Open branch / PR
-- Branch `feat/t001-go-skeleton` — holds all of T001 plus the dev-environment work (`scripts/dev-setup.sh`, `docs/DEV_SETUP.md`, ADR-0008, `.gitattributes`).
-- Verified locally before commit: `go test -race -count=1 ./...` all pass, `make lint` 0 issues, `shellcheck` clean, `make build` injects the real build SHA.
+- Branch `feat/t002-real-ci`, PR #14: CI jobs, Dependabot, `.gitleaks.toml`, `scripts/req-coverage.sh` + tests, `req-uncovered.txt` (58 REQ-IDs). Reviewer: no blocking findings. CI green: go, go-integration, secret-scan, req-coverage. T001's tests passed at package level in CI (not checked by test name; CI runs without `-v`).
+- Still open from review: CI cache key uses `go.mod` until `go.sum` exists; no ADR yet for CI tool pins/checksum policy; no check that `GO_VERSION`/golangci-lint in CI match the Makefile; `claude-review.yml` actions are not SHA-pinned.
 
 ## Blockers / open questions
 - ~~Docker Desktop WSL integration~~ — **done 2026-12-30.** `docker` works inside Debian; verified end to end: `make db-up` pulled `postgres:18.7-alpine`, came up healthy, reported **PostgreSQL 18.7**, `gen_random_uuid()` works (plan §4 needs it as a core function), and `make db-down` cleaned up. T003 and T005 are unblocked.
