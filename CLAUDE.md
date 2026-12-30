@@ -13,6 +13,20 @@ Full process: `docs/PROCESS.md` (Hebrew overview for the owner: `docs/HOW_WE_WOR
 ## End of every session
 Run the `/them-save` skill: update `docs/STATE.md`, the task checkboxes in `specs/*/tasks.md` and ADRs, then commit on a branch, push, and open or update a PR (draft if unfinished). Never merge without the owner.
 
+## Suggest saving and a fresh session (proactively)
+The owner should not have to remember this. **Suggest `/them-save` yourself** in one short line, without being asked, when any of these is true:
+- a task or a PR was just merged and the next step is a new task;
+- the session is long: many tool calls, many agent reports, or the context feels heavy;
+- the owner says they are stopping, or a natural break is reached;
+- before starting a large task (for example a whole wave of parallel tasks).
+Do not suggest it in the middle of an unfinished change; finish or reach a safe point first.
+
+After `/them-save` finishes, always end with this handoff block, filled in from `docs/STATE.md`:
+1. Close this session.
+2. Open a new session in the folder `C:\Users\acohen.SHIFT4CORP\Desktop\THEM\theM-slim` (not in `THEM`).
+3. Type `/them-resume`.
+4. Then send this prompt: `<one ready-to-paste prompt for the Next step in STATE.md, e.g. "Start T001 with the implementer agent.">`
+
 ## Scope discipline
 - Anything listed under "Non-goals" in `docs/PRODUCT.md` is out of scope. If asked for it, say so and ask whether to change PRODUCT.md first.
 - Do not add features, services, or dependencies that are not in an approved spec.
