@@ -1,0 +1,10 @@
+=== RUN   TestREQ001_Something
+--- PASS: TestREQ001_Something (0.00s)
+=== RUN   TestREQ002a_Child
+=== RUN   TestREQ002a_Child/sub
+    --- PASS: TestREQ002a_Child/sub (0.00s)
+--- PASS: TestREQ002a_Child (0.00s)
+=== RUN   TestHelperNotARequirement
+--- PASS: TestHelperNotARequirement (0.00s)
+PASS
+ok  	example.com/sample	0.012s

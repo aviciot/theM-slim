@@ -54,7 +54,13 @@ jobs:
       - name: Lint (gofmt, go vet, golangci-lint)
         run: make lint
       - name: Unit tests (race detector)
-        run: make test
+        # -v output is shown live and saved so the next step can prove the
+        # REQ-named tests ran. pipefail keeps a test failure failing the step.
+        run: |
+          set -o pipefail
+          make test TEST_FLAGS="-count=1 -v" 2>&1 | tee "$RUNNER_TEMP/go-test.txt"
+      - name: REQ tests ran and passed (not skipped)
+        run: bash scripts/req-tests-ran.sh "$RUNNER_TEMP/go-test.txt"
       - name: govulncheck
         run: |
           go install "golang.org/x/vuln/cmd/govulncheck@${GOVULNCHECK_VERSION}"

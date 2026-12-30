@@ -45,8 +45,8 @@ build: ## Build the themslim binary into bin/
 	CGO_ENABLED=0 go build -trimpath -ldflags "$(LDFLAGS)" -o $(BINARY) ./cmd/themslim
 
 .PHONY: test
-test: ## Run unit tests with the race detector
-	go test -race ./...
+test: ## Run unit tests with the race detector (TEST_FLAGS=-v for verbose)
+	go test -race $(TEST_FLAGS) ./...
 
 .PHONY: test-integration
 test-integration: ## Run integration tests against a real Postgres (needs make db-up)
