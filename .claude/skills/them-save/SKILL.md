@@ -1,5 +1,5 @@
 ---
-name: checkpoint
+name: them-save
 description: Save progress at the end of a session. Updates STATE.md, task checkboxes and ADRs, commits on a branch, pushes, and opens or updates a PR so the state is on GitHub. Use before stopping work or before switching to a new session.
 ---
 Goal: the next session, starting from GitHub alone, knows exactly where we stopped. `main` is protected, so everything goes through a branch and a PR.
@@ -20,7 +20,7 @@ Goal: the next session, starting from GitHub alone, knows exactly where we stopp
    Stage files by name. Never use `git add -A` blindly.
 6. **Commit and push:**
    - **On a work branch:** commit there, including unfinished code as `wip: <task> (<REQ-IDs>)` so it is not lost, then push.
-   - **On `main`:** create `checkpoint/<YYYY-MM-DD>`, commit the state files there, then push.
+   - **On `main`:** create `save/<YYYY-MM-DD>`, commit the state files there, then push.
    - Commit messages reference REQ-IDs where relevant.
 7. **Open or update the PR:**
    - If the branch has no PR, create one (`gh pr create`). If the work is unfinished, open it as a **draft**.
