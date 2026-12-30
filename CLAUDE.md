@@ -11,7 +11,7 @@ Full process: `docs/PROCESS.md` (Hebrew overview for the owner: `docs/HOW_WE_WOR
 (Shortcut: the `/them-resume` skill does this. Do not confuse it with Claude Code's built-in `/resume`, which reopens an old conversation with its full history.)
 
 ## End of every session
-Run the `/checkpoint` skill: update `docs/STATE.md`, the task checkboxes in `specs/*/tasks.md` and ADRs, then commit on a branch, push, and open or update a PR (draft if unfinished). Never merge without the owner.
+Run the `/them-save` skill: update `docs/STATE.md`, the task checkboxes in `specs/*/tasks.md` and ADRs, then commit on a branch, push, and open or update a PR (draft if unfinished). Never merge without the owner.
 
 ## Scope discipline
 - Anything listed under "Non-goals" in `docs/PRODUCT.md` is out of scope. If asked for it, say so and ask whether to change PRODUCT.md first.
