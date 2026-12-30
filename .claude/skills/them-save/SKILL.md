@@ -25,14 +25,14 @@ Goal: the next session, starting from GitHub alone, knows exactly where we stopp
 7. **Open or update the PR:**
    - If the branch has no PR, create one (`gh pr create`). If the work is unfinished, open it as a **draft**.
    - The PR body says what is done, what is not, and the next step.
-   - **Never merge.** The owner decides.
+   - **Do not merge in this skill.** Merging follows the protocol in `CLAUDE.md` ("Merging a PR"): checks, then a pre-merge brief, then the owner's explicit yes.
 8. **Report to the owner in plain words (max 6 lines):**
    - what was saved;
    - the PR link;
    - whether the PR is ready to merge or a draft;
    - the next step.
 9. **End with the handoff block** (always, ready to copy):
-   1. Merge the PR above, if it is ready.
+   1. If the PR is ready: tell Claude "prepare the merge brief for #N" and answer it (Claude merges only after your yes).
    2. Close this session.
    3. Open a new session in the folder `C:\Users\acohen.SHIFT4CORP\Desktop\THEM\theM-slim` (not in `THEM`).
    4. Type `/them-resume`.
