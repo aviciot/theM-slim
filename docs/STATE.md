@@ -4,7 +4,7 @@ _Last updated: 2026-12-30 by claude_
 
 ## Where we are
 Feature 1 (core gateway) is specified and planned. **T001 (Go skeleton) and T002 (real CI) are merged to `main`
-(2 of 38 tasks), CI on `main` is green.** No code PR is open. Next task is T003 (`internal/db`).
+(2 of 38 tasks), CI on `main` is green.** **T003 (`internal/db`) is implemented and reviewed, PR open, awaiting CI** (not counted as done until `go-integration` is green). Next task after it is T004.
 
 ## Done
 - Repo on GitHub: https://github.com/aviciot/theM-slim (**public** since 2026-12-30, owner decision; can be made private later).
@@ -21,16 +21,19 @@ Feature 1 (core gateway) is specified and planned. **T001 (Go skeleton) and T002
 - **T001 done (1/38):** `go.mod` (zero dependencies), `cmd/themslim` dispatch, `internal/config` (all 18 plan §5 vars, fails closed on `MASTER_KEY`), `internal/version` (ldflags), `Makefile`, `.golangci.yml`, `.editorconfig`, `.gitattributes`, `.gitignore`. Reviewed by the reviewer agent: no blocking findings; all 5 should-fix items fixed.
 
 ## In progress
-- Nothing. The only open PR is this state update.
+- **T003** on branch `feat/T003-internal-db` (PR open): `internal/db` (pgx v5.14.1, goose v3.30.2, strict-order migrations, embedded `00001_init.sql` that checks `gen_random_uuid`), `internal/testutil/testdb` (template DB per test binary; skips only when `TEST_DATABASE_URL` is unset, `REQUIRE_DB=1` makes that a failure, a set-but-unusable URL always fails), `serve` subcommand (migrates, exits non-zero on failure, then returns 0 until T004 adds the listener). REQ-061 removed from `req-uncovered.txt` (6 covered, 57 allow-listed). 13 `TestREQ061_*` tests pass locally, incl. against Postgres 18.7. Reviewer: no blocking findings; all should-fix and nits fixed. **High-risk flag:** touches `.github/` (only `cache-dependency-path` go.mod → go.sum, two places).
+- Not verified: CI (govulncheck, `go-integration`); `testdb` against a Postgres that is up but rejects credentials; `make db-up` itself (see blockers).
 
 ## Next step (single, concrete)
-Start **T003** (`internal/db`: pgx pool, goose migrations with embedded `00001_init.sql`, `internal/testutil/testdb`) with the implementer agent, on its own branch (`tasks.md` T003). Tests for new REQs must remove their IDs from `req-uncovered.txt` in the same PR, or the gate fails.
+Get the T003 PR's CI green, then run the merge protocol (`CLAUDE.md` "Merging a PR": checks, pre-merge brief, owner's yes), then tick T003 in `tasks.md` and start **T004** (HTTP server, `/healthz`, `/readyz`, `logx`) with the implementer agent on its own branch.
 
 ## Open branch / PR
-- None besides the state-update PR. Open items left from the T002 review: CI cache key uses `go.mod` until `go.sum` exists (T003 adds pgx, so switch to `go.sum` then); no ADR yet for CI tool pins/checksum policy; no check that `GO_VERSION`/golangci-lint in CI match the Makefile; `claude-review.yml` actions are not SHA-pinned.
+- `feat/T003-internal-db` (T003, see above). Also open: Dependabot PR #17 (`actions/checkout` 4 → 7, touches `.github/`, high-risk under the merge protocol; needs its own brief and yes).
+- Open items left from the T002 review: ~~CI cache key~~ (switched to `go.sum` in the T003 PR); no ADR yet for CI tool pins/checksum policy; no check that `GO_VERSION`/golangci-lint in CI match the Makefile; `claude-review.yml` actions are not SHA-pinned.
 
 ## Blockers / open questions
 - ~~Docker Desktop WSL integration~~ — **done 2026-12-30.** `docker` works inside Debian; verified end to end: `make db-up` pulled `postgres:18.7-alpine`, came up healthy, reported **PostgreSQL 18.7**, `gen_random_uuid()` works (plan §4 needs it as a core function), and `make db-down` cleaned up. T003 and T005 are unblocked.
+- **Docker not reachable from WSL Debian (seen 2026-12-30, after the earlier verification).** `docker` was "not found" inside Debian, so `make db-up` failed; T003 integration tests ran against the same image via the Windows docker client. Re-check Docker Desktop WSL integration before relying on `make db-up`.
 - Dependabot is live (T002). It logs errors for `/web` and `/deploy` until T010 and T005 create them. It does not track the curl-installed gitleaks/shellcheck pins, `GOVULNCHECK_VERSION` or the CI `postgres:` image: bump those by hand.
 - `Claude PR review` workflow fails until an `ANTHROPIC_API_KEY` repository secret exists. Owner decides whether to add it.
 - **`plan.md` still needs amending** for three UNKNOWNs that T001 resolved (ADR-0008 records them, the plan does not yet): #2 Postgres major → **18.7**; #8 HKDF → **stdlib `crypto/hkdf`** in Go 1.27, so no `x/crypto` for T007; #9 dev shell → **WSL2 Debian**.
@@ -43,8 +46,8 @@ From WSL (`wsl -d Debian -- bash -c '...'`, see `docs/DEV_SETUP.md`):
 ```
 cd /mnt/c/Users/acohen.SHIFT4CORP/Desktop/THEM/theM-slim
 bash scripts/dev-setup.sh --verify   # toolchain
-go test -race -count=1 ./...         # cmd/themslim, internal/buildcheck, internal/config ok
-bash scripts/req-coverage.sh         # OK (63 requirements, 5 covered, 58 allow-listed)
+go test -race -count=1 ./...         # cmd/themslim, internal/{buildcheck,config,db,testutil/testdb} ok
+bash scripts/req-coverage.sh         # OK (63 requirements, 6 covered, 57 allow-listed)
 make lint                            # 0 issues
 make build && ./bin/themslim version # prints version + build SHA
 ```
