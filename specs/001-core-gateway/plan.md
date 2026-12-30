@@ -423,6 +423,8 @@ ADR-0007 is the CLAUDE.md record of exactly the PORT rows above. Each implementi
 
 ### (b) OWNER DECISIONS
 
+> **Decided 2026-12-30:** the owner accepted all recommended defaults below (approved with the merge of PR #7). Decision 6 means REQ-020's "Azure OpenAI-compatible endpoints" covers only Azure endpoints that accept Bearer auth.
+
 | # | Question | Options | Recommended default | Reason |
 |---|---|---|---|---|
 | 2 | Fields outside REQ-001 (`user`, `seed`, `presence_penalty`, `frequency_penalty`, `logit_bias`, `logprobs`, …) | reject with 400 / ignore silently | **Reject (400 `unsupported_parameter`)**; accept `n` absent or 1 | REQ-002 says unsupported fields are never silently dropped; the list can grow later, one field at a time |
