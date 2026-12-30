@@ -30,5 +30,10 @@ Goal: the next session, starting from GitHub alone, knows exactly where we stopp
    - what was saved;
    - the PR link;
    - whether the PR is ready to merge or a draft;
-   - the next step;
-   - the command to continue: open a new session in this folder and type `/them-resume`.
+   - the next step.
+9. **End with the handoff block** (always, ready to copy):
+   1. Merge the PR above, if it is ready.
+   2. Close this session.
+   3. Open a new session in the folder `C:\Users\acohen.SHIFT4CORP\Desktop\THEM\theM-slim` (not in `THEM`).
+   4. Type `/them-resume`.
+   5. Then send: `<one ready-to-paste prompt for the Next step in STATE.md>`.
