@@ -43,6 +43,7 @@
   - Tests: `TestREQ070_CoverageScriptFailsOnUncoveredREQ`, `TestREQ070_CoverageScriptFailsOnStaleAllowList` (Go tests running the script on a fixture spec)
 - [ ] T003 — `internal/db`: pgx pool, goose (strict order) with embedded `migrations/00001_init.sql` (checks `gen_random_uuid`), run at `serve` startup, exit non-zero on failure; `internal/testutil/testdb` (template DB per package; `REQUIRE_DB=1` turns a missing DB into a failure) — REQ: REQ-061 — Files/area: `internal/db/`, `internal/testutil/testdb/`, `cmd/themslim/main.go` — Depends on: T002 — Parallel group: seq
   - Tests: `TestREQ061_MigrationsRunAtStartup`, `TestREQ061_FailedMigrationStopsStartup`
+  - **Status: implemented, awaiting CI.** These and 11 more `TestREQ061_*` tests pass locally against Postgres 18.7 (`make test-integration`, `REQUIRE_DB=1`); tick this box when `go-integration` is green on the PR.
 - [ ] T004 — HTTP server: `ServeMux`, request ID, recover, `internal/logx` (JSON slog, redaction of secret-named attrs), `/healthz` (alive + SHA), `/readyz` (DB ping), `/version`; graceful shutdown; `themslim healthcheck` subcommand — REQ: REQ-062, REQ-064 — Files/area: `internal/httpx/`, `internal/logx/`, `cmd/themslim/` — Depends on: T003 — Parallel group: seq
   - Tests: `TestREQ062_HealthzReturnsBuildSHA`, `TestREQ062_ReadyzFailsWhenDBDown`, `TestREQ062_NoAuthNoSecrets`, `TestREQ064_LogsAreJSONWithRequestID`, `TestREQ064_RedactsSecretNamedAttrs`
 

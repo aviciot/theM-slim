@@ -54,6 +54,7 @@ type environment struct {
 func commands() []*command {
 	return []*command{
 		versionCmd(),
+		serveCmd(),
 	}
 }
 
