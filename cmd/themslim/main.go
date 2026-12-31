@@ -2,8 +2,8 @@
 // embedded UI (plan §1).
 //
 // main.go holds subcommand dispatch and wiring only. Each subcommand lives in
-// its own file so later tasks (serve in T003/T004, admin in T008, healthcheck
-// in T004) add a file and one registry entry instead of editing this one.
+// its own file so later tasks (admin in T008, ...) add a file and one registry
+// entry instead of editing this one.
 package main
 
 import (
@@ -55,6 +55,7 @@ func commands() []*command {
 	return []*command{
 		versionCmd(),
 		serveCmd(),
+		healthcheckCmd(),
 	}
 }
 
