@@ -1,12 +1,12 @@
 # Project state
 
-_Last updated: 2026-12-30 by claude_
+_Last updated: 2026-12-31 by claude_
 
 ## Where we are
-Feature 1 (core gateway) is specified and planned. **T004 (HTTP server, #21) is implemented, reviewed and CI-green (4 of 38 once merged).** T001 (Go skeleton), T002 (real CI) and T003 (`internal/db`, #19, `71f6e5c`) are merged to `main` (3 of 38 tasks), CI on `main` is green.** After T004 merges, next is T005 (container v1).
+Feature 1 (core gateway) is specified and planned. **T001 (Go skeleton), T002 (real CI), T003 (`internal/db`, #19) and T004 (HTTP server, #21, `41e388d`) are merged to `main` (4 of 38 tasks), CI on `main` is green.** No code PR is open. Next task is T005 (container v1).
 
 ## Done
-- **T004 done (4/38), CI green on #21:** `internal/httpx` (request ID always server-generated, panic recovery that skips the error body once headers are written, access log without query string, `/healthz`, `/readyz` DB ping with generic 503 body, `/version`), `internal/logx` (JSON slog; redaction by whole word, known compounds and secret-named groups), `serve` now listens and shuts down gracefully (30 s), `themslim healthcheck` (GET `/readyz` on `LISTEN_ADDR`, no proxy, no redirects; malformed address fails). REQ-062 and REQ-064 removed from `req-uncovered.txt` (8 covered, 55 allow-listed). Reviewer: no blocking findings; should-fix items fixed. Integration tests ran locally against Postgres 18.7 via the Windows docker client; CI (`go-integration`) also passed on #21. Left open (nits): 30 s shutdown vs 10 min streams; no `ReadTimeout` (T006+ handlers need `MaxBytesReader`/deadlines); 404/405 are plain text until T006 defines the error schema; `/readyz` does not check migrations (spec silent; `serve` migrates before listening). Security headers, trusted-proxy IP and no-store middleware (plan §1 `httpx`) are not done.
+- **T004 done (4/38), merged in #21 (2026-12-31):** `internal/httpx` (request ID always server-generated, panic recovery that skips the error body once headers are written, access log without query string, `/healthz`, `/readyz` DB ping with generic 503 body, `/version`), `internal/logx` (JSON slog; redaction by whole word, known compounds and secret-named groups), `serve` now listens and shuts down gracefully (30 s), `themslim healthcheck` (GET `/readyz` on `LISTEN_ADDR`, no proxy, no redirects; malformed address fails). REQ-062 and REQ-064 removed from `req-uncovered.txt` (8 covered, 55 allow-listed). Reviewer: no blocking findings; should-fix items fixed. Integration tests ran locally against Postgres 18.7 via the Windows docker client; CI (`go-integration`) also passed on #21. Left open (nits): 30 s shutdown vs 10 min streams; no `ReadTimeout` (T006+ handlers need `MaxBytesReader`/deadlines); 404/405 are plain text until T006 defines the error schema; `/readyz` does not check migrations (spec silent; `serve` migrates before listening). Security headers, trusted-proxy IP and no-store middleware (plan §1 `httpx`) are not done.
 - **T003 done (3/38), merged in #19 (2026-12-30):** `internal/db` (pgx v5.14.1, goose v3.30.2, strict-order migrations, embedded `00001_init.sql` that checks `gen_random_uuid`), `internal/testutil/testdb` (template DB per test binary; skips only when `TEST_DATABASE_URL` is unset, `REQUIRE_DB=1` makes that a failure, a set-but-unusable URL always fails), `serve` subcommand (migrates, exits non-zero on failure, then, until T004, returned 0). REQ-061 removed from `req-uncovered.txt` (6 covered, 57 allow-listed). 13 `TestREQ061_*` tests pass in CI (`go-integration`, Postgres 18.7). Reviewer: no blocking findings; all should-fix and nits fixed. **High-risk flag:** touches `.github/` (only `cache-dependency-path` go.mod → go.sum, two places).
 - Not verified: `testdb` against a Postgres that is up but rejects credentials; `make db-up` itself (see blockers).
 - Repo on GitHub: https://github.com/aviciot/theM-slim (**public** since 2026-12-30, owner decision; can be made private later).
@@ -23,13 +23,13 @@ Feature 1 (core gateway) is specified and planned. **T004 (HTTP server, #21) is 
 - **T001 done (1/38):** `go.mod` (zero dependencies), `cmd/themslim` dispatch, `internal/config` (all 18 plan §5 vars, fails closed on `MASTER_KEY`), `internal/version` (ldflags), `Makefile`, `.golangci.yml`, `.editorconfig`, `.gitattributes`, `.gitignore`. Reviewed by the reviewer agent: no blocking findings; all 5 should-fix items fixed.
 
 ## In progress
-- T004: PR #21 merging.
+- Nothing. No code PR is open.
 
 ## Next step (single, concrete)
-Get the T004 PR through CI and merge it per the protocol (brief and owner's yes). Then start **T005** (container v1, uses `themslim healthcheck`) with the implementer agent.
+Start **T005** (container v1: multi-stage Go-only Dockerfile, compose with Postgres, healthchecks via `themslim healthcheck`, CI `e2e` v1) with the implementer agent on its own branch.
 
 ## Open branch / PR
-- T004 PR (branch `feat/t004-http-server`, contains docs PR #20's commit: merge #20 first). Open: Dependabot PR #17 (`actions/checkout` 4 → 7, touches `.github/`, high-risk under the merge protocol; needs its own brief and yes).
+- No code PR open. Open: Dependabot PR #17 (`actions/checkout` 4 → 7, touches `.github/`, high-risk; owner did not clear it on 2026-12-31, ask Dependabot to rebase first so checks re-run, then brief + explicit yes). Merged 2026-12-31: #20, #21.
 - Open items left from the T002 review: ~~CI cache key~~ (switched to `go.sum` in the T003 PR); no ADR yet for CI tool pins/checksum policy; no check that `GO_VERSION`/golangci-lint in CI match the Makefile; `claude-review.yml` actions are not SHA-pinned.
 
 ## Blockers / open questions
